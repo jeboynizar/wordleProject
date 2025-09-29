@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "Wordle";
+    var feedbackList = ViewData["Feedback"] as List<string> ?? new List<string>();
+    var guess = ViewData["Guess"] as string ?? "";
+    var word = ViewData["Word"] as string ?? "";
+}
+
+<h1>Wordle Game</h1>
+
+<!-- Grote boodschap bij correct raden -->
+@if (guess == word && !string.IsNullOrEmpty(guess))
+{
+    <div style="font-size:48px; font-weight:bold; color:green; margin-bottom:20px;">
+        🎉 Correct! Een nieuw woord is gekozen!
+    </div>
+}
+
+<form asp-action="CheckGuess" method="post">
+    <input type="text" name="guess" maxlength="5" pattern="[a-z]{5}" required
+           style="font-size:24px; text-transform:lowercase;" />
+    <button type="submit" style="font-size:24px;">Raden</button>
+</form>
+
+<!-- Feedback voor vorige gok -->
+@if (!string.IsNullOrEmpty(guess) && feedbackList.Any())
+{
+    <div style="margin-top:20px;">
+        <h2>Poging: @guess</h2>
+        <div style="display:flex; gap:10px; font-size:32px;">
+            @for (int i = 0; i < guess.Length; i++)
+            {
+                var color = feedbackList[i] switch
+                {
+                    "correct" => "green",
+                    "present" => "gold",
+                    "absent" => "lightgray",
+                    _ => "white"
+                };
+                <div style="width:60px; height:60px; display:flex; justify-content:center;
+                                    align-items:center; font-weight:bold; background-color:@color;
+                                    border:2px solid black;">
+                    @guess[i]
+                </div>
+            }
+        </div>
+    </div>
+}

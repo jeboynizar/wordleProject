@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Wordle Game";
+    var word = ViewData["Word"] as string;
+}
+
+<h2>Wordle Game</h2>
+
+<p>Het gekozen woord (debug): @word</p>
+
+<!-- Grid 5 x 6 -->
+<table class="table table-bordered text-center">
+    @for (int row = 0; row < 6; row++)
+    {
+        <tr>
+            @for (int col = 0; col < 5; col++)
+            {
+                <td style="width:40px;height:40px;"></td>
+            }
+        </tr>
+    }
+</table>
+
+<!-- Input veld -->
+<form method="post">
+    <input type="text" name="guess" maxlength="5" pattern="[a-z]{5}"
+           title="Alleen 5 kleine letters" required />
+    <button type="submit">Submit</button>
+</form>
